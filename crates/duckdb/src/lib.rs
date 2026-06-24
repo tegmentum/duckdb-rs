@@ -324,6 +324,23 @@ impl Connection {
         })
     }
 
+    /// Get the raw `duckdb_connection` handle. Use this only to
+    /// reach C APIs that the safe wrapper doesn't yet expose
+    /// (currently: `duckdb_register_aggregate_function`,
+    /// `duckdb_register_logical_type`,
+    /// `duckdb_register_cast_function`).
+    ///
+    /// # Safety
+    ///
+    /// The returned handle is owned by this `Connection`. It is
+    /// only valid while the `Connection` is alive (the
+    /// connection is closed when the `Connection` is dropped).
+    /// Do not call `duckdb_disconnect` on it.
+    #[inline]
+    pub fn handle(&self) -> ffi::duckdb_connection {
+        self.db.borrow().con
+    }
+
     /// Open a new connection to a DuckDB database.
     ///
     /// # Failure

@@ -37,7 +37,7 @@ impl<'a> FlatVector<'a> {
     ///
     /// # Safety
     /// `ptr` must be a valid `duckdb_vector` that remains valid for all of `'a`.
-    pub(crate) unsafe fn from_raw(ptr: duckdb_vector) -> Self {
+    pub unsafe fn from_raw(ptr: duckdb_vector) -> Self {
         Self {
             ptr,
             capacity: unsafe { duckdb_vector_size() as usize },

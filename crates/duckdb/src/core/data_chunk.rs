@@ -39,8 +39,16 @@ impl DataChunkHandle {
     // `array_vector` / `struct_vector` take `&self`, so safe code can get two
     // writable wrappers over the same column and produce aliased `&mut [T]`
     // slices.
-    #[cfg(feature = "vtab")]
-    pub(crate) unsafe fn new_unowned(ptr: duckdb_data_chunk) -> Self {
+    /// Wrap a raw `duckdb_data_chunk` without taking ownership.
+    ///
+    /// # Safety
+    ///
+    /// Caller guarantees the pointer is valid for the lifetime
+    /// of the returned `DataChunkHandle`. The handle does NOT
+    /// destroy the chunk on drop. Used by extension callbacks
+    /// (scalar / aggregate / table function) that receive a
+    /// data chunk handle owned by DuckDB.
+    pub unsafe fn new_unowned(ptr: duckdb_data_chunk) -> Self {
         Self { ptr, owned: false }
     }
 
